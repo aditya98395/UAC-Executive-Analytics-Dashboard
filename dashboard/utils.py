@@ -1,12 +1,13 @@
+from pathlib import Path
 import pandas as pd
 
-
 def load_data():
-    """
-    Load the cleaned dataset.
-    """
 
-    df = pd.read_csv("../cleaned_data/UAC_Cleaned.csv")
+    base_path = Path(__file__).resolve().parent.parent
+
+    file_path = base_path / "cleaned_data" / "UAC_Cleaned.csv"
+
+    df = pd.read_csv(file_path)
 
     df["Date"] = pd.to_datetime(df["Date"])
 
